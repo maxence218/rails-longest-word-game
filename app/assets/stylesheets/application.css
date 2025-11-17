@@ -13,3 +13,7 @@
  *= require_tree .
  *= require_self
  */
+#lettre{
+  width: 30px;
+  height: 30px
+}

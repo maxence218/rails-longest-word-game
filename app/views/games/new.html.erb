@@ -1,0 +1,18 @@
+<div class="container">
+  <h1 class="text-center">New game</h1>
+
+  <div class="container text-center">
+    <div class="row justify-content-md-center">
+      <% @letters.each do |letter| %>
+        <div id="lettre" class="col-auto bg-secondary-subtle m-2 p-1 shadow rounded"><%= p letter  %></div>
+      <% end %>
+    </div>
+    <form action="score" method="post" data-turbo="false" class="pt-5">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <label for="word" placeholder="word">Type the longest word you can find</label>
+      <input type="text" name="word" class="rounded">
+      <input type="submit" value="play">
+      <input type="hidden" name="letters" value=<%= @letters.join %>>
+    </form>
+  </div>
+</div>
